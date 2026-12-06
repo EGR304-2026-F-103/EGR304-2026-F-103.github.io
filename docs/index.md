@@ -17,7 +17,10 @@ Instructor: Zane Reynolds
 
 ## Project Summary
 
-**GripRx** is a prescription-based grip trainer for hand rehabilitation. A therapist sets the resistance and the number of repetitions; the device measures how hard the patient actually squeezes and moves its own resistance mechanism to match the prescription. A load cell measures grip force, a DC gear motor sets the preload of a return spring, and a character LCD, three large buttons and a speaker guide the patient through each set. If the force goes past the therapist's limit, or a cable comes loose, the resistance is released automatically. The electronics are split across three boards, one per team member, each built around a Microchip PIC18F57Q43 Curiosity Nano and linked in a daisy chain by 8-pin ribbon cables: the UI board (Duotao Gao), the force sensing board in the center (Zice Sun), and the motor board (Gabriel Toneser Facchin).
+**GripRx** is a hand rehabilitation prototype designed around the idea of letting patients follow therapist-prescribed grip exercises at home. The original concept called for a therapist to set the resistance and target repetition count, with a motor adjusting the preload on a return spring and an LCD guiding the patient through each set. In the final prototype, a load cell measures grip force, pushbuttons provide user input, a speaker gives audible feedback, and a USB serial terminal displays status information. The motor board demonstrates motor control with no mechanical load. The prototype has no adjustable-resistance mechanism or enclosure. The electronics are split across three boards, each built around a Microchip PIC18F57Q43 Curiosity Nano and linked in a daisy chain by 8-pin ribbon cables. The UI board (Duotao Gao) handles buttons and feedback, the force-sensing board (Zice Sun) reads the load cell, and the motor board (Gabriel Toneser Facchin) controls the DC gear motor.
+
+![Final GripRx prototype with the UI, force-sensing, and motor boards connected by ribbon cables](image/final/griprx-final-system.jpg)
+
 
 ## Team Introduction
 
