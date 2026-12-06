@@ -690,6 +690,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#47-final-prototype-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Final Prototype Status
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1060,6 +1069,15 @@
   <a href="#46-safety" class="md-nav__link">
     <span class="md-ellipsis">
       4.6 Safety
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-final-prototype-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Final Prototype Status
     </span>
   </a>
   
@@ -1966,6 +1984,134 @@
 </tbody>
 </table>
 <hr />
+<h3 id="47-final-prototype-status">4.7 Final Prototype Status</h3>
+<p>This table compares the final prototype with the requirements above. A bench demonstration counts as partial implementation when the original requirement also calls for a mechanical feature or quantitative verification. “Not verified” indicates that the required test or review is not documented.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Status</th>
+<th>Final prototype evidence or limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HW-01, CU-04</td>
+<td>Not implemented</td>
+<td>The prototype does not include an adjustable grip span or a way to save grip-span settings by patient.</td>
+</tr>
+<tr>
+<td>HW-02, HW-03, HW-04</td>
+<td>Not verified</td>
+<td>The team used an open bench setup. It did not verify left- and right-handed operation, complete-unit portability and mass, or grip-surface performance and cleaning.</td>
+</tr>
+<tr>
+<td>HW-05</td>
+<td>Not implemented</td>
+<td>The prototype was tested without an enclosure around the moving components.</td>
+</tr>
+<tr>
+<td>SW-01</td>
+<td>Partially implemented</td>
+<td>The force board measures grip force, and the motor board demonstrates motor control. The motor ran unloaded, so the team could not verify closed-loop control of the actual grip resistance.</td>
+</tr>
+<tr>
+<td>SW-02, CU-02</td>
+<td>Not implemented</td>
+<td>The UI can select a resistance setting, but the prototype does not provide a clinician-configurable maximum for each patient.</td>
+</tr>
+<tr>
+<td>SW-03, SW-05</td>
+<td>Not implemented</td>
+<td>The USB serial terminal provides live status. The firmware does not store or export session records.</td>
+</tr>
+<tr>
+<td>SW-04</td>
+<td>Partially implemented</td>
+<td>The firmware detects and counts repetitions. Accuracy over the specified 100-repetition test is not documented.</td>
+</tr>
+<tr>
+<td>SW-06</td>
+<td>Partially implemented</td>
+<td>The load cell measures grip force. Agreement with a reference dynamometer across the full specified range is not documented.</td>
+</tr>
+<tr>
+<td>UX-01</td>
+<td>Partially implemented</td>
+<td>A physical START button initiates a session. The prescribed-session workflow was not verified against the three-action criterion.</td>
+</tr>
+<tr>
+<td>UX-02, UX-03</td>
+<td>Partially implemented</td>
+<td>The USB serial terminal provides live prototype status. The onboard LCD was removed, and the original display criteria were not verified.</td>
+</tr>
+<tr>
+<td>UX-04</td>
+<td>Not verified</td>
+<td>The prototype uses physical pushbuttons. Actuation force, travel, and accessibility for the intended users were not verified.</td>
+</tr>
+<tr>
+<td>UX-05</td>
+<td>Partially implemented</td>
+<td>The speaker provides an audible completion tone. The specified sound level at 0.5 m and the notification delay were not measured.</td>
+</tr>
+<tr>
+<td>CU-01</td>
+<td>Partially implemented</td>
+<td>The user can select a resistance setting. The repetition target is fixed in firmware, and the prototype does not store patient profiles.</td>
+</tr>
+<tr>
+<td>CU-03, CU-05</td>
+<td>Not implemented</td>
+<td>The prototype does not automatically change resistance between sessions or store clinician-defined progression plans.</td>
+</tr>
+<tr>
+<td>MF-01</td>
+<td>Partially implemented</td>
+<td>The team used individual board tests to troubleshoot and verify subsystem operation. The full set of independent pass criteria is not documented here.</td>
+</tr>
+<tr>
+<td>MF-02</td>
+<td>Not verified</td>
+<td>The final report does not document probe access at both the load-cell signal path and the motor-control signals.</td>
+</tr>
+<tr>
+<td>MF-03</td>
+<td>Not verified</td>
+<td>Calibration with three reference loads and validation with a fourth load are not documented here.</td>
+</tr>
+<tr>
+<td>MF-04</td>
+<td>Partially implemented</td>
+<td>The BOM documents selected components, including manufacturer part numbers where available. A complete replacement-option review is not documented.</td>
+</tr>
+<tr>
+<td>MF-05</td>
+<td>Not verified</td>
+<td>Individual BOMs document component costs. The combined prototype cost and the 100-unit estimate have not been verified against the targets.</td>
+</tr>
+<tr>
+<td>SF-01</td>
+<td>Partially implemented</td>
+<td>The firmware implements an overforce response. With the motor running unloaded, the team did not verify physical resistance release or the 500 ms limit.</td>
+</tr>
+<tr>
+<td>SF-02, SF-03</td>
+<td>Not implemented</td>
+<td>The prototype does not include a manual quick-release lever or a spring-loaded resistance mechanism.</td>
+</tr>
+<tr>
+<td>SF-04</td>
+<td>Not verified</td>
+<td>Biological evaluation and the specified clinical-cleaning tests are not documented.</td>
+</tr>
+<tr>
+<td>SF-05</td>
+<td>Not verified</td>
+<td>A signed risk file with mitigation and residual-risk ratings is not documented here.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-open-questions">5. Open Questions</h2>
 <!-- Writing this section honestly earns credit — it shows the team knows
      what it does not yet know. For each item: what is blocked, who will
