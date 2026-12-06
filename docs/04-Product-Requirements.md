@@ -339,6 +339,37 @@ Each requirement above is specified below with a measurable criterion and the me
 
 ---
 
+### 4.7 Final Prototype Status
+
+This table compares the final prototype with the requirements above. A bench demonstration counts as partial implementation when the original requirement also calls for a mechanical feature or quantitative verification. “Not verified” indicates that the required test or review is not documented.
+
+| Requirement | Status | Final prototype evidence or limitation |
+| --- | --- | --- |
+| HW-01, CU-04 | Not implemented | The prototype does not include an adjustable grip span or a way to save grip-span settings by patient. |
+| HW-02, HW-03, HW-04 | Not verified | The team used an open bench setup. It did not verify left- and right-handed operation, complete-unit portability and mass, or grip-surface performance and cleaning. |
+| HW-05 | Not implemented | The prototype was tested without an enclosure around the moving components. |
+| SW-01 | Partially implemented | The force board measures grip force, and the motor board demonstrates motor control. The motor ran unloaded, so the team could not verify closed-loop control of the actual grip resistance. |
+| SW-02, CU-02 | Not implemented | The UI can select a resistance setting, but the prototype does not provide a clinician-configurable maximum for each patient. |
+| SW-03, SW-05 | Not implemented | The USB serial terminal provides live status. The firmware does not store or export session records. |
+| SW-04 | Partially implemented | The firmware detects and counts repetitions. Accuracy over the specified 100-repetition test is not documented. |
+| SW-06 | Partially implemented | The load cell measures grip force. Agreement with a reference dynamometer across the full specified range is not documented. |
+| UX-01 | Partially implemented | A physical START button initiates a session. The prescribed-session workflow was not verified against the three-action criterion. |
+| UX-02, UX-03 | Partially implemented | The USB serial terminal provides live prototype status. The onboard LCD was removed, and the original display criteria were not verified. |
+| UX-04 | Not verified | The prototype uses physical pushbuttons. Actuation force, travel, and accessibility for the intended users were not verified. |
+| UX-05 | Partially implemented | The speaker provides an audible completion tone. The specified sound level at 0.5 m and the notification delay were not measured. |
+| CU-01 | Partially implemented | The user can select a resistance setting. The repetition target is fixed in firmware, and the prototype does not store patient profiles. |
+| CU-03, CU-05 | Not implemented | The prototype does not automatically change resistance between sessions or store clinician-defined progression plans. |
+| MF-01 | Partially implemented | The team used individual board tests to troubleshoot and verify subsystem operation. The full set of independent pass criteria is not documented here. |
+| MF-02 | Not verified | The final report does not document probe access at both the load-cell signal path and the motor-control signals. |
+| MF-03 | Not verified | Calibration with three reference loads and validation with a fourth load are not documented here. |
+| MF-04 | Partially implemented | The BOM documents selected components, including manufacturer part numbers where available. A complete replacement-option review is not documented. |
+| MF-05 | Not verified | Individual BOMs document component costs. The combined prototype cost and the 100-unit estimate have not been verified against the targets. |
+| SF-01 | Partially implemented | The firmware implements an overforce response. With the motor running unloaded, the team did not verify physical resistance release or the 500 ms limit. |
+| SF-02, SF-03 | Not implemented | The prototype does not include a manual quick-release lever or a spring-loaded resistance mechanism. |
+| SF-04 | Not verified | Biological evaluation and the specified clinical-cleaning tests are not documented. |
+| SF-05 | Not verified | A signed risk file with mitigation and residual-risk ratings is not documented here. |
+
+
 ## 5. Open Questions
 
 <!-- Writing this section honestly earns credit — it shows the team knows
