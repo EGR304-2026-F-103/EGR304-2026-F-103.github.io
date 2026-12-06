@@ -576,9 +576,21 @@ The therapist sets the patient's training resistance and target repetitions thro
 
 We did not pick one concept as it was. We met as a team, put the three concepts side by side, and checked each feature against two questions: does it serve a "Must" requirement, and can three people build it this semester on three boards with a $60 parts budget each? Features that passed both questions were combined into one design, which we named **GripRx**.
 
-From **Concept A** we kept the core that every concept shared and that the requirements depend on: one force sensor whose reading enforces the force limit, counts repetitions and drives the display (F-016, F-N01), a motor and lead screw that set the spring preload (F-036), and the automatic back-off when the force passes the limit (F-N02). Concepts A and C both had a quick-release lever that drops the load by hand without power (F-001), and we kept it because SF-02 requires it. From **Concept C** we kept what makes the device usable at home: a simple screen showing resistance and repetitions, large low-force buttons (F-091) and a sound at the end of a set. From **Concept B** we kept the compact, freestanding enclosure (F-052, F-055) and the single press to start a prescribed set (F-071).
+The following features were selected for the design concept. Section 5.5 explains which features changed in the final prototype. From **Concept A** we kept the core that every concept shared and that the requirements depend on: one force sensor whose reading enforces the force limit, counts repetitions and drives the display (F-016, F-N01), a motor and lead screw that set the spring preload (F-036), and the automatic back-off when the force passes the limit (F-N02). Concepts A and C both had a quick-release lever that drops the load by hand without power (F-001), and we kept it because SF-02 requires it. From **Concept C** we kept what makes the device usable at home: a simple screen showing resistance and repetitions, large low-force buttons (F-091) and a sound at the end of a set. From **Concept B** we kept the compact, freestanding enclosure (F-052, F-055) and the single press to start a prescribed set (F-071).
 
-The final design deviates from the concepts in four places, each for a stated reason. The color screen, USB records and patient ID cards were dropped because they would not fit one semester, and the QR export needs a graphic display. The OLED dashboard became a 16 × 2 character LCD, which still shows force, level and repetitions at once (UX-03) and uses parts the team can test on a breadboard. The buzzer became a speaker driven by the DAC through an op-amp amplifier, so the UI board meets the course's actuator requirement. Finally, because the course requires one board per team member, the electronics were split into three boards linked by ribbon cables, as described on the [block diagram page](06-team-block-diagram.md).
+
+The selected concept combined features from all three proposals. The final prototype uses three boards connected by ribbon cables, as shown in the [Team Block Diagram](06-team-block-diagram.md).
+
+
+### 5.5 Changes from the Selected Concept
+
+| Selected concept | What changed in the final prototype | Why it changed |
+| --- | --- | --- |
+| A display shows resistance and repetition information, and a buzzer signals the end of a set. | The planned display was simplified to a character LCD during design, then removed. The prototype uses pushbuttons for input, a speaker driven by the DAC and amplifier for audible feedback, and a USB serial terminal for status information. | Instructor feedback led us to simplify the UI board so we could focus on testing and integrating the three boards. |
+| A therapist configures resistance and repetition targets through the user interface. | The UI lets the user select a resistance setting. The repetition target and force limit are configured in the force-board firmware. | A simpler setup reduced the number of features the team needed to implement and test during integration. |
+| A motor-driven lead screw adjusts spring preload inside a compact enclosure, and a manual lever releases the load. | The motor board demonstrates control of an unloaded DC gear motor. The adjustable resistance mechanism, manual quick-release lever, and enclosure were not built. | The team prioritized assembling and testing the three electronic subsystems within the semester. |
+| Training records are stored for later review. | The prototype reports live status through the USB serial terminal. Persistent session storage was not implemented. | The team prioritized live feedback and communication between the three boards for the final demonstration. |
+
 
 ## 6. Ideation Process
 
