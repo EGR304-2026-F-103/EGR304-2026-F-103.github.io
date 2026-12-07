@@ -18,7 +18,7 @@
         <link rel="prev" href="../06-team-block-diagram/">
       
       
-        <link rel="next" href="../Appendix/">
+        <link rel="next" href="../08-Version-2/">
       
       
       <link rel="icon" href="../static/logo304.png">
@@ -303,6 +303,57 @@
     
   
   Software Proposal
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../08-Version-2/" class="md-tabs__link">
+        
+  
+    
+  
+  Version 2.0
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../09-Resources/" class="md-tabs__link">
+        
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../10-Reflection/" class="md-tabs__link">
+        
+  
+    
+  
+  Reflection
 
       </a>
     </li>
@@ -672,9 +723,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-open-items" class="md-nav__link">
+  <a href="#7-open-items-resolved-in-the-final-design" class="md-nav__link">
     <span class="md-ellipsis">
-      7. Open Items
+      7. Open Items (resolved in the final design)
     </span>
   </a>
   
@@ -702,6 +753,66 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-Version-2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Version 2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-Resources/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resources
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-Reflection/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reflection
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -903,9 +1014,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-open-items" class="md-nav__link">
+  <a href="#7-open-items-resolved-in-the-final-design" class="md-nav__link">
     <span class="md-ellipsis">
-      7. Open Items
+      7. Open Items (resolved in the final design)
     </span>
   </a>
   
@@ -993,6 +1104,9 @@
      Border 20) and overwrite the PNG with the same name.
      ============================================================ -->
 
+<blockquote>
+<p><strong>Note (final report):</strong> this page records the software as proposed before the boards were built. The final software, its diagrams, the final message structure and the five biggest changes from this proposal are on the <a href="../06-team-block-diagram/#8-final-software-design-uml">Block Diagram page, Sections 8–10</a>.</p>
+</blockquote>
 <h2 id="1-overview">1. Overview</h2>
 <p>GripRx uses three microcontrollers, one PIC18F57Q43 Curiosity Nano on each board. The UI board (Duotao Gao) reads the buttons, drives the LCD and plays sounds. The force board (Zice Sun) measures grip force, runs the training session and counts repetitions. The motor board (Gabriel Toneser Facchin) moves the spring preload to the requested resistance. This page documents how the firmware on each board behaves before any code is written: one sequence diagram for the whole system (Figure 1), one activity diagram for each microcontroller (Figures 2–4), and the message structure that all three boards share on the UART links (Section 5).</p>
 <h2 id="2-how-we-structured-the-software">2. How We Structured the Software</h2>
@@ -1151,7 +1265,7 @@
 <tr>
 <td>FORCE_OK</td>
 <td>J2 pin 3</td>
-<td>Force board (RD1)</td>
+<td>Force board (RA6)</td>
 <td>HIGH = motor may hold resistance. 10 kΩ pull-down at the motor board, so an unplugged cable reads "release".</td>
 </tr>
 <tr>
@@ -1228,13 +1342,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="7-open-items">7. Open Items</h2>
-<!-- Update before the EDR: delete items that are resolved. -->
-
+<h2 id="7-open-items-resolved-in-the-final-design">7. Open Items (resolved in the final design)</h2>
 <ul>
-<li><strong>Motor position (Gabriel):</strong> the gear motor has no encoder, so Diagram D estimates position from drive time since the last home. We will measure the time per level on the bench, and re-home at the start of every set to remove drift.</li>
-<li><strong>Repetition thresholds (Zice):</strong> F_high and F_low are set as fractions of the prescribed resistance; the exact fractions will be chosen from bench data with the load cell.</li>
-<li><strong>Progression (CU-03, CU-05):</strong> adjusting the next session from the last one is a "Should" requirement and is not in the first firmware version.</li>
+<li><strong>Motor position (Gabriel):</strong> resolved by using drive time as position, 300 ms per kilogram, with homing at power-up.</li>
+<li><strong>Repetition thresholds (Zice):</strong> a repetition counts when the force rises above 60 % of the level and then falls below 30 %.</li>
+<li><strong>Progression (CU-03, CU-05):</strong> not implemented in the prototype; listed on the <a href="../08-Version-2/">Version 2.0</a> page.</li>
 </ul>
 <h2 id="8-source-files">8. Source Files</h2>
 <p>The diagrams were drawn in draw.io. The editable source and the exported images are available as a <a href="../image/software/software-proposal.drawio">draw.io file</a> and as a <a href="../image/software/software-proposal-source.zip">zip archive</a>.</p>
@@ -1304,13 +1416,13 @@
         
         
           
-          <a href="../Appendix/" class="md-footer__link md-footer__link--next" aria-label="Next: Appendix">
+          <a href="../08-Version-2/" class="md-footer__link md-footer__link--next" aria-label="Next: Version 2.0">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Appendix
+                Version 2.0
               </div>
             </div>
             <div class="md-footer__button md-icon">
