@@ -627,7 +627,49 @@ The needs are grouped by the seven categories agreed by the team. The categories
 
 ---
 
-## 6. References
+## 6. Updates for the Final Design
+
+This section records what we learned about our users and competitors while building GripRx, and how the final prototype compares with the products in Section 2.
+
+### 6.1 What We Learned About Our Users
+
+Our target users grew during the semester. We started with therapists and their patients recovering from stroke, hand surgery, tendon injury or arthritis, and we added people with no injury who simply want to train grip strength, because the same need applies to them: resistance that matches their level and a clear count of what they did. The ranked needs held up well. The two highest-priority categories in Table 2, Resistance and Progression and Usability, Fit and Accessibility, are the ones the final electronics address most directly: the user chooses a resistance level, starts a set with one button, and gets a tone for each repetition and a tune at the end of the set. The Measurement and Data category, rated lowest by the team, is also the one the prototype covers least: the live force and repetition count appear only on a USB terminal, and nothing is stored after power-off.
+
+Building the prototype also showed that safety needs cannot be treated as a single feature. The over-force release (Category 1, Safety and Comfort) works only because grip force, the start/stop line and the motor are connected by dedicated hardware lines that act within one 20 ms loop, not by messages that can be delayed or lost. We now see safety as a property of the whole system, which is why it is the first change in our [Version 2.0](08-Version-2.md) plan as well.
+
+### 6.2 Competing Products, Revisited
+
+Table 3 compares the final prototype with four of the benchmarked products. GripRx is the only one that combines measured grip force, automatic repetition counting and a motor that sets and releases the resistance. The commercial products remain ahead on everything a user sees and holds: a display or an app, a finished hand-held body, and price.
+
+**Table 3. The final GripRx prototype compared with benchmarked products.**
+
+| Feature | GripRx prototype | BN-LINK with Counter | Squegg | CAMRY Dynamometer | CanDo Digi-Flex |
+|---|---|---|---|---|---|
+| Resistance setting | Selected on the UI (1–40 kg), set by a motor | Manual, 11–132 lb | Not stated | None (measures only) | Fixed; one color model per level |
+| Measures grip force | Yes, load cell | No | Yes | Yes, peak force | No |
+| Counts repetitions | Yes, automatically from force | Yes, mechanical counter | Yes | No | No |
+| Automatic release on over-force | Yes, hardware safety line | No | No | Not applicable | No |
+| Feedback to the user | Tones; status on a USB terminal | Counter dial | Mobile app | Digital screen | None |
+| Stores progress | No | No | Yes, in the app | Not stated | No |
+| Hand-held finished product | No, three bare boards | Yes | Yes | Yes | Yes |
+| Price | Prototype; under the $60 course budget per board in purchased parts | $10.99 | $129.00 | $32.99 | $17.89 |
+
+The comparison confirms the gap we set out to fill: no benchmarked product both measures force and adjusts its own resistance. It also shows what a product needs beyond working electronics before users would choose it over a $20 mechanical gripper, which the Version 2.0 page lists.
+
+### 6.3 Feedback Applied and Changes in Direction
+
+| Feedback or finding | Change made |
+|---|---|
+| Instructor review of the force board (October): the op-amp buffers and active filter were not needed | The force board uses the INA125P and a single RC low-pass filter |
+| Instructor review of the UI board (November): the 16 × 2 LCD was too complex for the course | The LCD was removed; feedback is by tones and the USB status terminal |
+| Course goal: show that every board functions | No enclosure or resistance mechanism was built; the motor runs unloaded and toggle switches stand in for the limit switches |
+| Team system integration (November–December) | The message format and the safety checks changed, as described on the [Block Diagram page](06-team-block-diagram.md#10-top-5-software-design-changes-since-the-software-proposal) |
+
+These changes narrowed the prototype to what three boards can show in one semester, but they did not change the users or their needs. The needs in Section 5 remain the requirements for the product, and the [Product Requirements](04-Product-Requirements.md#47-final-prototype-status) page records which of them the prototype meets.
+
+---
+
+## 7. References
 
 [1] SKLZ Grip Strength Trainer. Amazon. [Online]. Available: https://www.amazon.com/dp/B07GQ2JBDR. [Accessed: Sep. 14, 2026].
 
@@ -666,3 +708,6 @@ generated language was reviewed and approved by the team.
 > 4. Check the assignment against rubric and give me all errors.
 >
 > 5. Design a fully functional online poll system for ranking part.
+>
+> 6. Set up skeleton file for missing sections of final documentation. [assignment 
+> requirements]

@@ -19,6 +19,8 @@ Mission  = why THE PRODUCT should exist. Different object. Keep them distinct.
 
 ## Team Charter
 
+> **TEAM CHARTER**
+>
 > Team 103 is committed to team collaboration on designing and delivering a functional, well-documented embedded system product through open communication, shared responsibility, and disciplined engineering practices. We will measure our success by the final product’s performance, the quality of the documentation, and the growth in professional skills each member gains from the project.
 
 <!--
@@ -50,6 +52,8 @@ Each member designs one of the three boards of GripRx and documents it in an ind
 
 ## Product Mission Statement
 
+> **PRODUCT MISSION STATEMENT**
+>
 > "Our mission is to help people recovering hand strength train safely at home, with a grip trainer that applies exactly the resistance their therapist prescribes and measures every repetition."
 
 <!--

@@ -86,8 +86,8 @@ This page defines how the three subsystem boards of Team 103's prescription-base
 | Board | Owner | Main function | Sensor / actuator | Key ICs (Manufacturer, Part #) |
 |---|---|---|---|---|
 | Force board (center) | Zice Sun | Measures grip force, runs the session logic, relays messages between the other two boards | Sensor: Phidgets 3135_0 (CZL635-50) 50 kg load cell; bridge output amplified by an instrumentation amplifier and an RC low-pass filter | Microchip PIC18F57Q43; Texas Instruments INA125P; STMicroelectronics L7805ABV-DG |
-| Motor board | Gabriel Toneser Facchin | Receives resistance setpoints. Drives the DC gear motor (lead-screw spring preload) through an H-bridge driver, with home and end limit switches for position feedback. Reports its state. | Actuator: DFRobot FIT0492-A DC gear motor driven bidirectionally through an H-bridge driver IC; Omron D2F-01L limit switches | Microchip PIC18F57Q43; Texas Instruments DRV8871DDAR; STMicroelectronics L7805ABV-DG |
-| UI board | Duotao Gao | Reads the Start/Stop, Up and Down buttons, drives the display, generates sound feedback, and communicates with the force sensing board | Actuator: Same Sky CMS-3652-28L200 speaker, driven by the DAC1 output through a single op-amp inverting amplifier | Microchip PIC18F57Q43; Microchip MCP6004-I/P (amplifier); Newhaven NHD-0216K1Z-FSW-FBW-L LCD; STMicroelectronics L7805ABV-DG |
+| Motor board | Gabriel Toneser Facchin | Receives resistance setpoints. Drives the DC gear motor (lead-screw spring preload) through an H-bridge driver, with home and end limit switches for position feedback (simulated with toggle switches in the final prototype). Reports its state. | Actuator: DFRobot FIT0492-A DC gear motor driven bidirectionally through an H-bridge driver IC; Omron D2F-01L limit switches | Microchip PIC18F57Q43; Texas Instruments DRV8871DDAR; STMicroelectronics L7805ABV-DG |
+| UI board | Duotao Gao | Reads the Start/Stop, Up and Down buttons, generates sound feedback (repetition tick, completion tune, alarm), and communicates with the force sensing board | Actuator: Same Sky CMS-3652-28L200 speaker, driven by the DAC1 output through a single op-amp inverting amplifier | Microchip PIC18F57Q43; Microchip MCP6004-I/P (amplifier); STMicroelectronics L7805ABV-DG |
 
 ## 3. Connection Arrangement
 
@@ -103,7 +103,7 @@ This page defines how the three subsystem boards of Team 103's prescription-base
        - Each link uses only 3–4 of the 7 signal pins, leaving spares
          for changes before the External Design Review. -->
 
-The boards are connected in a daisy chain, with the force board in the middle: the UI board connects to connector J1 of the force board, and the motor board connects to connector J2. Grip force is the one quantity that both other boards need: the UI board displays it and the motor board limits resistance with it. Placing the board that measures force in the middle therefore lets each end board talk only to its neighbour, and the UI and motor boards never need a direct connection. Both links also use the same pattern of signals (UART on pins 1–2 and a dedicated safety line on pin 3), so the force board's firmware for J1 and J2 is nearly identical, and each link leaves several pins spare for changes before the External Design Review.
+The boards are connected in a daisy chain, with the force board in the middle: the UI board connects to connector J1 of the force board, and the motor board connects to connector J2. Grip force is the one quantity that both other boards need: the UI board reports repetitions and the end of a set from it, and the motor board limits resistance with it. Placing the board that measures force in the middle therefore lets each end board talk only to its neighbour, and the UI and motor boards never need a direct connection. Both links also use the same pattern of signals (UART on pins 1–2 and a dedicated safety line on pin 3), so the force board's firmware for J1 and J2 is nearly identical, and each link leaves several pins spare for changes before the External Design Review.
 
 ## 4. Team Block Diagram
 
@@ -120,7 +120,7 @@ The boards are connected in a daisy chain, with the force board in the middle: t
      readable on the live page AND in the exported PDF. -->
 
 ![Team 103 block diagram: the UI board, force board and motor board, each built around a PIC18F57Q43 Curiosity Nano, linked in a daisy chain by two 8-pin ribbon cables with every ribbon pin mapped to a microcontroller pin](image/team-block-diagram.png)
-**Figure 1. Team 103 block diagram.** Arrows show signal direction and plain lines are ground. Every IC shows its manufacturer and part number; no part is still unselected.
+**Figure 1. Team 103 block diagram of the final system.** Arrows show signal direction and plain lines are ground. Every IC shows its manufacturer and part number. The LCD was removed from the UI board in November, and the RB3 output labeled PWM drives the H-bridge as a simple on/off direction input in the final firmware.
 
 The editable source of Figure 1 is available as a [draw.io file](image/team-block-diagram.drawio), and the source and image files together as a [zip archive](image/team-block-diagram-source.zip).
 
@@ -154,14 +154,14 @@ The editable source of Figure 1 is available as a [draw.io file](image/team-bloc
 |---|---|---|---|---|---|
 | 1 | Digital | UART F→M | Force → Motor | RA3 (U3TX) | RC3 (U1RX) |
 | 2 | Digital | UART M→F | Motor → Force | RA4 (U3RX) | RC2 (U1TX) |
-| 3 | Digital | FORCE_OK | Force → Motor | RD1 (output) | RB5 (input) |
+| 3 | Digital | FORCE_OK | Force → Motor | RA6 (output) | RB5 (input) |
 | 4 | Digital | Spare (not connected) | — | — | — |
 | 5 | Digital | Spare (not connected) | — | — | — |
 | 6 | Analog | FORCE_ANA | Force → Motor | RA2 (DAC1) | RA0 (ADC, ANA0) |
 | 7 | Analog | Spare (not connected) | — | — | — |
 | 8 | Ground | Common ground | — | GND | GND |
 
-UART pins follow the default UART1 (RC2/RC3) and UART3 (RA3/RA4) locations shown on the Curiosity Nano pinout, which keeps the debugger pins RB6/RB7 and the USB serial pins RF0/RF1 free. Both safety lines, UI_RUN and FORCE_OK, are active-high with a 10 kΩ pull-down at the receiving board, so an unplugged or broken cable reads as "stop" or "release resistance". No power is passed between boards; pin 8 only shares ground.
+The UART pins follow the Peripheral Pin Select (PPS) rules of the 48-pin PIC18F57Q43: only UART1 can use port C for both TX and RX, so both end boards use UART1 on RC2/RC3, and the force board uses UART1 for J1 and UART3 on RA3/RA4 for J2. This keeps the debugger pins RB6/RB7 free and leaves RF0/RF1 for the USB serial terminal on every board (UART3 on the end boards, UART5 on the force board). Both safety lines, UI_RUN and FORCE_OK, are active-high with a 10 kΩ pull-down at the receiving board, so an unplugged or broken cable reads as "stop" or "release resistance". No power is passed between boards; pin 8 only shares ground.
 
 ## 6. Design Decisions
 
@@ -202,19 +202,63 @@ If the motor board were lost, the system could still measure force, count repeti
 
 <!-- NEW for the EDR. -->
 
-We structured the diagram around one rule: each board owns one complete function, and only results travel between boards. That rule decided the layout. The force board is in the center because grip force is the input to most of our "Must" requirements: it enforces the force limit (SF-01, SW-02), counts repetitions (SW-04) and feeds the live display (UX-02, UX-03). The motor board turns the prescribed level into spring preload (SW-01) and has its own limit switches, so the mechanism can never be driven past either end. The UI board holds everything the patient touches (UX-01, UX-04, UX-05). Two requirements shaped the wiring itself. SF-01 asks for release within 500 ms, so the release path is a dedicated hardware line (FORCE_OK, with UI_RUN feeding it) rather than a UART message that could be lost. MF-01 and MF-02 ask for independent testing and test access, so every board has its own power input and regulator, and every link is a plain UART that a computer terminal can stand in for.
+We structured the diagram around one rule: each board owns one complete function, and only results travel between boards. That rule decided the layout. The force board is in the center because grip force is the input to most of our "Must" requirements: it enforces the force limit (SF-01, SW-02), counts repetitions (SW-04) and tells the UI board when each repetition and each set is complete (UX-05). The motor board turns the prescribed level into spring preload (SW-01) and has its own limit switches, so the mechanism can never be driven past either end. The UI board holds everything the user touches and hears (UX-01, UX-04, UX-05). Two requirements shaped the wiring itself. SF-01 asks for release within 500 ms, so the release path is a dedicated hardware line (FORCE_OK, with UI_RUN feeding it) rather than a UART message that could be lost. MF-01 and MF-02 ask for independent testing and test access, so every board has its own power input and regulator, and every link is a plain UART that a computer terminal can stand in for.
 
-## 7. Next Steps
+## 7. Changes Since the External Design Review
 
-<!-- OWNER: Zice. 2–4 bullet points. -->
+- **UI board:** the 16 × 2 LCD was removed on the instructor's advice. Feedback now comes from the speaker, and each board prints its state on its USB terminal.
+- **FORCE_OK** moved from RD1 to RA6 on the force board so that the table matches the final PCB.
+- **UART assignment:** the force board's J2 link runs on UART3 (RA3/RA4) and its USB terminal on UART5, because of the PPS limits described in Section 5.
+- **Limit switches:** without an enclosure or mechanism, the home and end switches were simulated with toggle switches during the demonstration.
+- **FORCE_ANA:** the motor board's second over-force check is now filtered over about 50 ms, after integration showed that motor current shifted the ground between the boards (Section 10, change 5).
 
-- All parts that were highlighted in yellow in the first version (load cell, filter op amps, display, audio amplifier, speaker, gear motor and H-bridge driver) were selected during component selection, and Figure 1 and Table 1 now show the selected parts.
-- Following instructor feedback, each board was simplified. The force board's active (op-amp) filter and buffers were replaced by an INA125P on its own followed by an RC low-pass filter. The UI board's Sallen-Key filter and LM386 power amplifier were replaced by a single MCP6004 inverting amplifier. The motor board's FAN8100N was replaced by the DRV8871, which sets a hardware current limit with one resistor.
-- The process diagrams and the message structure for the UART links are on the [Software Proposal](07-Software%20Proposal.md) page.
-- Next, each member lays out their PCB from the schematic, keeping the connector pin order in Tables 2 and 3.
+## 8. Final Software Design (UML)
 
-<!-- The process diagrams and message structure live on the
-     Software Proposal page (07-Software Proposal.md). -->
+Each board runs its own super-loop: a main loop that never ends and handles UART lines, inputs and timed messages, while interrupts collect UART bytes in the background. We kept the structure of the Software Proposal (one sequence diagram for the system and one activity diagram per board) so the two versions can be compared, and redrew every diagram from the final firmware.
+
+![UML sequence diagram of one training set across the user, UI board, force board and motor board in the final firmware](image/software/sw-final-sequence.png){ width="760" }
+**Figure 2. Final software sequence for one training set.** Numbers mark the order of events. The hardware lines UI_RUN and FORCE_OK start and stop the set; UART lines carry the level, setpoint, force, repetitions and motor state.
+
+![UML activity diagram of the final force board main loop: tare, reading UART lines and force, the IDLE / RUNNING / DONE / FAULT session states, repetition counting and timed messages](image/software/sw-final-force.png){ width="620" }
+**Figure 3. Final activity diagram: force board.** The loop runs every 20 ms (50 Hz). FORCE_OK is high only in the RUNNING state, so every other state releases the motor without a message.
+
+![UML activity diagram of the final motor board main loop: homing, the filtered safety check, driving to the setpoint by drive time, the END limit, releasing to HOME and status messages](image/software/sw-final-motor.png){ width="620" }
+**Figure 4. Final activity diagram: motor board.** Position is the motor's drive time, 300 ms per kilogram of setpoint. The safety check must fail for five loops in a row (about 50 ms) before the motor releases.
+
+![UML activity diagram of the final UI board main loop: test-mode selection at reset, button handling, sending the level, and the response to each UART message](image/software/sw-final-ui.png){ width="620" }
+**Figure 5. Final activity diagram: UI board.** Each received message has its own branch; R, D and X produce the repetition tick, the completion tune and the alarm.
+
+The diagram sources (Mermaid text files) and images are available as a [zip archive](image/software/software-final-uml-source.zip).
+
+## 9. Message Structure: Design Decisions
+
+Both UART links run at 9600 baud, 8N1. Every message is one line of ASCII text: a letter for the type, a decimal number, and a newline. A receiver accepts a line only when it is the expected letter followed by digits, so a line damaged by a lost byte is dropped instead of acted on. Values that matter are sent again every second, so a dropped line is corrected within a second without acknowledgements or retries.
+
+**Table 4. Final UART messages.**
+
+| Message | From → to | When | Meaning |
+|---|---|---|---|
+| `T<kg>` | UI → force (J1) | on change and every 1 s | resistance level, 1–40 kg |
+| `F<force×10>` | force → UI (J1) | every 200 ms | live force, e.g. `F123` = 12.3 kg |
+| `R<reps>` | force → UI (J1) | each repetition and every 1 s | repetitions completed |
+| `D<reps>` | force → UI (J1) | set complete | the UI plays the completion tune and stops the set |
+| `X<code>` | force → UI (J1) | fault | 1 = over-force, 2 = motor fault |
+| `S<kg>` | force → motor (J2) | on change and every 1 s | motor setpoint; `S0` = release |
+| `M<state>` | motor → force (J2), forwarded to the UI (J1) | on change and every 0.5 s | 0 READY, 1 MOVING, 2 AT_SETPOINT, 3 AT_LIMIT, 4 FAULT, 5 RELEASING |
+
+We chose this structure for three reasons. First, every message could be read and typed in a serial terminal, so each board could be tested alone with a computer standing in for its neighbour (MF-01), and during integration we could read the traffic directly on the USB terminals. Second, one letter per meaning kept each parser to a few lines, and the same line reader is used on all three boards. Third, safety never waits for a message: UI_RUN and FORCE_OK remain dedicated hardware lines with pull-downs, so the motor releases within one loop when the user stops, the force passes the limit, or a cable comes loose (SF-01). Because the force board is the center of the daisy chain, it forwards the motor state to the UI board, so the end boards never need a direct connection.
+
+## 10. Top 5 Software Design Changes Since the Software Proposal
+
+1. **Binary frames became ASCII text lines.** The proposal used binary frames with a 0x7E start byte, a type, a length, data and an XOR checksum. During bring-up we needed to see the traffic on a terminal, and binary frames could not be read or typed by hand. We replaced them with the one-letter text lines in Table 4, a digits-only check and a one-second resend, which gave the same protection against corrupted data with a simpler parser (Figure 2).
+
+2. **The prescription message was split into small single-purpose messages.** The proposal sent a PRESCRIPTION frame (level, target repetitions and force limit) at Start and a combined LIVE frame back. After the LCD and the therapist menu were removed, the UI board only needs to send the level (`T`), and the force board sends force, repetitions and motor state as separate lines (`F`, `R`, `M`). Five repetitions per set and the 15 kg force limit are fixed in the force-board firmware, which shortened the UI board's loop to buttons, messages and tones (Figure 5).
+
+3. **The motor moves by drive time and has two new states.** The proposal planned PWM speed control and left motor position as an open item. The final motor board drives the H-bridge with on/off direction signals and treats drive time as position (300 ms per kilogram), homes at power-up by reversing until the home switch or for 4 s, and releases by reversing for the time it drove plus one second. We added the AT_LIMIT and RELEASING states so the force and UI boards can see why the motor stopped (Figure 4).
+
+4. **UART peripherals were reassigned to fit the PPS rules.** The proposal assumed any UART could use any pin. On the 48-pin PIC18F57Q43 only UART1 can use port C for both TX and RX, so the links moved to UART1 on the end boards, the force board's J2 link moved to UART3 on RA3/RA4, and the USB terminals moved to UART3 or UART5. All link UARTs became interrupt-driven with global interrupts enabled, after a printf with interrupts off hung the board and left the terminal blank.
+
+5. **The analog force check became a filtered backup.** The proposal treated FORCE_ANA as an equal second over-force check on the motor board. During the team system test, motor current shifted the ground between the boards, and the motor board read 11–15 kg while the real force was close to zero, so the motor kept stopping before its setpoint. The motor board now releases only when FORCE_OK or FORCE_ANA stays bad for about 50 ms, and the force board's FORCE_OK line, which drops in the same 20 ms loop that detects over-force, remains the primary safety path (Figures 3 and 4).
 
 ---
 
@@ -243,3 +287,5 @@ Full query text (Zice Sun, translated from Chinese):
 7. Should I upload the transparent team-block-diagram.png?
 
 8. Give me examples for filling out table 2.
+
+9. Provide document for changes we made on software since proposal. At least give me 7 important changes.

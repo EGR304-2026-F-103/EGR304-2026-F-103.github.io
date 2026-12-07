@@ -7,7 +7,7 @@
 **Team 103**  
 Duotao Gao · Gabriel Toneser Facchin · Zice Sun  
 
-**Updated:** October 30, 2026  
+**Updated:** December 7, 2026  
 **Fall 2026**  
 Arizona State University  
 **EGR 304**  
@@ -32,8 +32,11 @@ Team 103 is three engineering students in EGR 304 at ASU Polytechnic. Each of us
 2. [User Needs and Benchmarking](03-User-Needs-and%20Benchmarking.md): stakeholders, user needs and competing products
 3. [Product Requirements](04-Product-Requirements.md): requirements traced to the user needs
 4. [Ideation and Concept Generation](05-design-ideation.md): about 100 features, three concepts and the final design
-5. [Block Diagram, Process Diagram, and Message Structure](06-team-block-diagram.md): the three boards and every ribbon-cable pin
-6. [Software Proposal](07-Software%20Proposal.md): software sequence, activity diagrams and message structure
+5. [Block Diagram, Process Diagram, and Message Structure](06-team-block-diagram.md): the three boards, every ribbon-cable pin, and the final software and messages
+6. [Software Proposal](07-Software%20Proposal.md): the software plan as proposed before the build (the final software is on the block diagram page)
+7. [Version 2.0](08-Version-2.md): what we would change in the next version of the system
+8. [Resources](09-Resources.md): photos of the final system
+9. [Reflection](10-Reflection.md): lessons learned and recommendations for future students
 
 ## Team Members Datasheet links
 

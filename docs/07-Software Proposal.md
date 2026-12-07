@@ -44,6 +44,8 @@ title: Software Proposal
      Border 20) and overwrite the PNG with the same name.
      ============================================================ -->
 
+> **Note (final report):** this page records the software as proposed before the boards were built. The final software, its diagrams, the final message structure and the five biggest changes from this proposal are on the [Block Diagram page, Sections 8–10](06-team-block-diagram.md#8-final-software-design-uml).
+
 ## 1. Overview
 
 GripRx uses three microcontrollers, one PIC18F57Q43 Curiosity Nano on each board. The UI board (Duotao Gao) reads the buttons, drives the LCD and plays sounds. The force board (Zice Sun) measures grip force, runs the training session and counts repetitions. The motor board (Gabriel Toneser Facchin) moves the spring preload to the requested resistance. This page documents how the firmware on each board behaves before any code is written: one sequence diagram for the whole system (Figure 1), one activity diagram for each microcontroller (Figures 2–4), and the message structure that all three boards share on the UART links (Section 5).
@@ -142,7 +144,7 @@ The level byte stores the resistance in 0.5 kgf steps, so 2.0–30.0 kgf (CU-01)
 | Signal | Ribbon pin | Driven by | Meaning |
 |---|---|---|---|
 | UI_RUN | J1 pin 3 | UI board (RD0) | HIGH = session may run. 10 kΩ pull-down at the force board, so an unplugged cable reads "stop". |
-| FORCE_OK | J2 pin 3 | Force board (RD1) | HIGH = motor may hold resistance. 10 kΩ pull-down at the motor board, so an unplugged cable reads "release". |
+| FORCE_OK | J2 pin 3 | Force board (RA6) | HIGH = motor may hold resistance. 10 kΩ pull-down at the motor board, so an unplugged cable reads "release". |
 | FORCE_ANA | J2 pin 6 | Force board (DAC1, RA2) | Analog copy of the force, read by the motor board ADC (RA0) as a second over-force check. |
 
 ## 6. How the Software Meets the Product Requirements
@@ -165,13 +167,11 @@ The level byte stores the resistance in 0.5 kgf steps, so 2.0–30.0 kgf (CU-01)
 | SF-01 Release within 500 ms on over-force | Force checked every 20 ms; FORCE_OK drops in the same loop and the motor releases without a message; FORCE_ANA is a second check | Diagrams A, D |
 | MF-01 Each subsystem testable alone | Every board runs from its own loop and prints to the USB terminal; a board can be tested with a computer in place of its neighbour | All |
 
-## 7. Open Items
+## 7. Open Items (resolved in the final design)
 
-<!-- Update before the EDR: delete items that are resolved. -->
-
-- **Motor position (Gabriel):** the gear motor has no encoder, so Diagram D estimates position from drive time since the last home. We will measure the time per level on the bench, and re-home at the start of every set to remove drift.
-- **Repetition thresholds (Zice):** F_high and F_low are set as fractions of the prescribed resistance; the exact fractions will be chosen from bench data with the load cell.
-- **Progression (CU-03, CU-05):** adjusting the next session from the last one is a "Should" requirement and is not in the first firmware version.
+- **Motor position (Gabriel):** resolved by using drive time as position, 300 ms per kilogram, with homing at power-up.
+- **Repetition thresholds (Zice):** a repetition counts when the force rises above 60 % of the level and then falls below 30 %.
+- **Progression (CU-03, CU-05):** not implemented in the prototype; listed on the [Version 2.0](08-Version-2.md) page.
 
 ## 8. Source Files
 
