@@ -30,24 +30,12 @@ These are the ten most important things our team learned this semester, drawn fr
 
 ## Recommendations for Future Students
 
-<!-- ============================================================
-     OWNER: Gabriel  |  DUE: Mon 12/7, 12:00 noon  (about 15 minutes)
-     Graded item: "Recommendations for Future Students", 50 pts.
+1. **Learn MPLAB X, MCC and printf debugging on the Curiosity Nano in the first weeks.** Becoming familiar with these tools early will make programming and debugging much easier throughout the semester. 
 
-     Assignment: a numbered list of the TOP FIVE things future students
-     should learn or do to prepare for this class. Each item must be at
-     least one complete sentence.
+2. **Learn basic Git, GitHub and Markdown early.** Understanding how to commit changes, update documentation, and organize project files will save time and improve communication between team members.
 
-     HOW TO FILL IT: replace each "TODO" below with 1-2 sentences in your
-     own words: what to learn or do, and why (what went wrong for us or
-     what helped). Keep the bold topic or change it. Then delete this
-     comment.
-     ============================================================ -->
+3. **Agree on connector pin 1, keyed headers and ground pins with your team before layout.** Make sure everyone uses the same connector configuration before designing their PCBs. Our team experienced communication problems and incorrect sensor readings because of connector orientation and grounding issues.
 
-1. **Learn MPLAB X, MCC and printf debugging on the Curiosity Nano in the first weeks.** TODO
+4. **Order your parts as soon as your design is approved.** Some components may be out of stock or take longer than expected to arrive, which can delay assembly and testing. It is also important to have alternative components available in case the original ones cannot be purchased.
 
-2. **Learn basic git, GitHub and Markdown early.** TODO
-
-3. **Agree on connector pin 1, keyed headers and ground pins with your team before layout.** TODO
-
-4. **Order your parts as soon as your design is approved.** TODO
+5. **Start testing individual boards and integrating the system as early as possible.** Even when each board works individually, unexpected problems can appear when all the boards are connected. Starting early gives the team enough time to troubleshoot, make corrections, and prepare for the final demonstration.
